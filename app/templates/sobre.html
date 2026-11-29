@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Como construímos o Conecta{% endblock %}
+{% block conteudo %}
+<section class="abertura"><p class="etiqueta">O PROJETO</p><h1>Aprender construindo.<br><em>Conectar compartilhando.</em></h1><p class="resumo">O Conecta nasceu como uma aplicação de laboratório para transformar os conceitos de redes e containers em um ambiente funcionando.</p></section>
+<section class="sobre-grid">
+  <article class="painel"><h2>Uma aplicação, três serviços.</h2><p>O navegador acessa o Apache na porta 80. Ele encaminha a requisição para o Flask, que consulta o MySQL quando a página precisa de dados.</p><div class="fluxo"><span>Apache · entrada</span><span>Flask · aplicação</span><span>MySQL · dados</span></div><p>O Docker Compose organiza os serviços. O volume <code>mysql_data</code> conserva os registros quando os containers são recriados.</p></article>
+  <article class="painel painel-verde"><p class="etiqueta">OBJETIVO ACADÊMICO</p><h2>Entender cada parte do caminho.</h2><ul class="lista"><li>Administrar uma máquina virtual Linux.</li><li>Acessar o ambiente remotamente por SSH.</li><li>Construir uma imagem com Python 3.14.</li><li>Integrar aplicação, proxy reverso e banco.</li><li>Demonstrar a persistência dos registros.</li></ul></article>
+</section>
+<aside class="nota">Dados de demonstração fictícios. Trabalho desenvolvido para a disciplina de Redes e Administração de Sistemas.</aside>
+{% endblock %}

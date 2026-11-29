@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conecta: portal acadêmico da disciplina de Redes e Administração de Sistemas.">
+  <title>{% block titulo %}{% endblock %} | Conecta</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="container barra">
+      <a class="marca" href="{{ url_for('inicio') }}"><span class="simbolo" aria-hidden="true">C</span>conecta<span class="ponto">.</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="{{ url_for('inicio') }}" {% if pagina == 'inicio' %}aria-current="page"{% endif %}>Início</a>
+        <a href="{{ url_for('alunos') }}" {% if pagina == 'alunos' %}aria-current="page"{% endif %}>Alunos</a>
+        <a href="{{ url_for('sobre') }}" {% if pagina == 'sobre' %}aria-current="page"{% endif %}>O projeto</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="container">{% block conteudo %}{% endblock %}</main>
+  <footer class="rodape container"><span>Conecta · Fabio Felipe e Diogo Augusto</span><span>Redes e Administração de Sistemas · 2026</span></footer>
+</body>
+</html>

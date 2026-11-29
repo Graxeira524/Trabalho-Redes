@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Conhecimento que conecta{% endblock %}
+{% block conteudo %}
+<section class="hero">
+  <div>
+    <p class="etiqueta">NOSSA COMUNIDADE, MAIS PERTO</p>
+    <h1>Conhecimento<br>que <em>conecta.</em></h1>
+    <p class="resumo">Um espaço para conhecer nossa comunidade acadêmica e descobrir como a tecnologia aproxima pessoas.</p>
+    <div class="acoes"><a class="botao" href="{{ url_for('alunos') }}">Conhecer os alunos</a><a class="link" href="{{ url_for('sobre') }}">Explore o projeto</a></div>
+  </div>
+  <div class="ilustracao" role="img" aria-label="Pessoas de uma comunidade conectadas em rede">
+    <div class="orbita orbita-externa"></div><div class="orbita orbita-interna"></div>
+    <div class="centro-rede">conecta<span>.</span></div>
+    <span class="pessoa pessoa-a">AS</span><span class="pessoa pessoa-b">BS</span><span class="pessoa pessoa-c">CO</span>
+    <span class="legenda-rede">Pessoas. Ideias. Conexões.</span>
+  </div>
+</section>
+<section class="destaques" aria-label="Explore o portal">
+  <article><p class="etiqueta">COMUNIDADE</p><h2>Cada pessoa, uma conexão.</h2><p>Consulte o diretório de alunos e encontre os cursos que fazem parte da nossa comunidade.</p><a class="link" href="{{ url_for('alunos') }}">Acessar o diretório</a></article>
+  <article><p class="etiqueta">APRENDIZADO NA PRÁTICA</p><h2>Da sala de aula para a web.</h2><p>Um projeto que reúne programação, redes e administração de sistemas em uma experiência integrada.</p><a class="link" href="{{ url_for('sobre') }}">Conhecer a construção</a></article>
+</section>
+{% endblock %}

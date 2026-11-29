@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Diretório de alunos{% endblock %}
+{% block conteudo %}
+<section class="abertura"><p class="etiqueta">NOSSA COMUNIDADE</p><h1>Pessoas que<br><em>fazem parte.</em></h1><p class="resumo">Conheça os alunos e seus cursos. Use a busca para encontrar um nome no diretório.</p></section>
+<section class="diretorio" aria-label="Diretório de alunos">
+  <div class="ferramentas"><h2>Diretório de alunos</h2><form method="get" action="{{ url_for('alunos') }}" role="search"><label class="sr-only" for="busca">Buscar aluno pelo nome</label><input id="busca" name="q" type="search" maxlength="100" value="{{ busca }}" placeholder="Buscar por nome"><button class="botao" type="submit">Buscar</button>{% if busca %}<a class="link" href="{{ url_for('alunos') }}">Limpar</a>{% endif %}</form></div>
+  {% if erro %}
+    <div class="aviso" role="alert"><h3>O diretório está temporariamente indisponível.</h3><p>Não foi possível consultar os registros. Tente atualizar a página em alguns instantes.</p></div>
+  {% else %}
+    <p class="quantidade" role="status">{{ alunos | length }} registro(s) encontrado(s){% if busca %} para “{{ busca }}”{% endif %}.</p>
+    <div class="tabela-scroll"><table><caption class="sr-only">Alunos cadastrados e seus cursos</caption><thead><tr><th scope="col">Matrícula</th><th scope="col">Aluno</th><th scope="col">Curso</th></tr></thead><tbody>{% for aluno in alunos %}<tr><td class="matricula">{{ '%04d' | format(aluno.id) }}</td><td class="nome">{{ aluno.nome }}</td><td>{{ aluno.curso }}</td></tr>{% else %}<tr><td colspan="3" class="vazio">Nenhum aluno encontrado.{% if busca %} Experimente outro nome.{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+    <p class="origem">Registros consultados no banco a cada acesso · Dados fictícios para demonstração.</p>
+  {% endif %}
+</section>
+{% endblock %}

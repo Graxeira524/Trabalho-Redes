@@ -1,0 +1,65 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Crie o arquivo .env}
+      MYSQL_DATABASE: meu_banco
+      MYSQL_USER: flaskuser
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Crie o arquivo .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Confere a tabela usando as credenciais da aplicacao.
+      # $$ adia a expansao para dentro do container.
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_PASSWORD}"
+          mysql --protocol=TCP -h 127.0.0.1 -u "$${MYSQL_USER}"
+          "$${MYSQL_DATABASE}" -Nse 'SELECT 1 FROM alunos LIMIT 1'
+          > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+  flask:
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: meu_banco
+      DB_USER: flaskuser
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Crie o arquivo .env}
+    expose:
+      - "5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=5)"
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 15s
+
+  server:
+    image: httpd:2.4
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+    depends_on:
+      flask:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
